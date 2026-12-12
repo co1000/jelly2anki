@@ -34,8 +34,6 @@ function executeAnkiMine(selection, context, tab) {
   });
 }
 
-// En extension/background.js
-// --- REEMPLAZA ESTA FUNCIÓN COMPLETA ---
 async function executeAiAnalysis(selection, context, tab) {
   try {
     const settings = await chrome.storage.local.get(['aiPrompt', 'chatGptTabId']);
@@ -45,7 +43,6 @@ async function executeAiAnalysis(selection, context, tab) {
       .replace('{word}', selection.trim())
       .replace('{context}', context);
 
-    // --- INICIO DE LA NUEVA LÓGICA DE PORTAPAPELES ---
     // 1. Copiar el prompt al portapapeles
     await chrome.scripting.executeScript({
       target: { tabId: tab.id }, // Se ejecuta en la pestaña activa para tener permiso
@@ -54,7 +51,6 @@ async function executeAiAnalysis(selection, context, tab) {
       },
       args: [finalPrompt]
     });
-    // --- FIN DE LA NUEVA LÓGICA DE PORTAPAPELES ---
 
     let tabId = settings.chatGptTabId;
     let tabExists = false;
@@ -83,8 +79,6 @@ async function executeAiAnalysis(selection, context, tab) {
     console.error("Error al ejecutar análisis con IA:", error);
   }
 }
-// --- FIN DEL REEMPLAZO ---
-
 // --- LISTENERS DE EVENTOS ---
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

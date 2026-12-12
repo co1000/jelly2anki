@@ -54,9 +54,9 @@
 
 #jfm-line-menu-btn {
     position: absolute;
-    top: 45%;             /* <-- CAMBIO: Subido ligeramente */
+    top: 45%;
     left: 100%;
-    margin-left: 40px;    /* <-- CAMBIO: Acercado al icono de la tarjeta */
+    margin-left: 40px;
     transform: translateY(-50%);
     display: flex;
     justify-content: center;
@@ -212,7 +212,6 @@ body.lln-panel-visible .videoOsdTopBar,body.lln-panel-visible .videoOsdTop,body.
     backdrop-filter: blur(4px);
 }
 #jfm-settings-overlay.visible{display:flex}
-/* --- CAMBIO: Eliminar el borde de la ventana de configuración --- */
 .jfm-settings-modal {
     width: 80%;
     max-width: 800px;
@@ -232,7 +231,6 @@ body.lln-panel-visible .videoOsdTopBar,body.lln-panel-visible .videoOsdTop,body.
 .jfm-settings-close-btn{font-size:24px;font-weight:700;cursor:pointer;color:var(--yt-text-secondary-color);transition:color .2s}
 .jfm-settings-close-btn:hover{color:var(--yt-text-color)}
 .jfm-settings-body{display:flex;flex-grow:1;min-height:0;border-top:1px solid #5b5b5b}
-/* --- CAMBIO: Añadir scroll a la barra de navegación de atajos --- */
 .jfm-settings-nav {
     width: 200px;
     flex-shrink: 0;
@@ -248,7 +246,6 @@ body.lln-panel-visible .videoOsdTopBar,body.lln-panel-visible .videoOsdTop,body.
 .jfm-settings-content::-webkit-scrollbar-thumb{background-color:#555;border-radius:4px}
 .jfm-settings-section{margin-bottom:25px}
 .jfm-centered-separator{width:90%;max-width:500px;height:1px;background-color:#5b5b5b;margin:25px auto}
-/* --- CAMBIO: Texto del botón de nivel ya no está en negrita --- */
 .jfm-edit-level-btn {
     background-color: var(--active-color);
     color: #fff;
@@ -269,7 +266,6 @@ body.lln-panel-visible .videoOsdTopBar,body.lln-panel-visible .videoOsdTop,body.
 .jfm-settings-option label{font-family:'Roboto','Arial',sans-serif;font-weight:400;font-size:15px;color:#fff;width:120px;text-align:right;margin-right:10px;flex-shrink:0}
 .jfm-settings-option.jfm-playback-option{height:auto;min-height:26px}
 .jfm-settings-option.jfm-playback-option > label:first-child{width:120px;margin-left:0;white-space:normal;line-height:17px;font-size:15px}
-/* --- CAMBIO: Asegurar espaciado correcto del icono (i) --- */
 .jfm-control-wrapper {
     display: flex;
     align-items: center;
@@ -522,7 +518,7 @@ body.jfm-action-menu-open .playbackProgress {
 .jfm-line-menu-item { padding: 8px 16px; cursor: pointer; color: var(--yt-text-color); font-size: 14px; white-space: nowrap; }
 .jfm-line-menu-item:hover { background-color: var(--active-color); }
 
-/* --- REESCRITO: MODO PANTALLA COMPLETA FLOTANTE (VERSIÓN FINAL SIMPLIFICADA) --- */
+/* Floating fullscreen layout. */
 body.jfm-fullscreen-active #jellyfin-green-bar {
     background: transparent !important;
     position: fixed !important;
@@ -544,7 +540,7 @@ body.jfm-fullscreen-active .videoPlayerContainer, body.jfm-fullscreen-active .ht
 body.jfm-fullscreen-active .videoOsdBottom, body.jfm-fullscreen-active .videoOsd-bottom, body.jfm-fullscreen-active .osdControls, body.jfm-fullscreen-active .videoPlayerControlsContainer { bottom: 0 !important; }
 body.jfm-fullscreen-active #jfm-side-panel { height: 100vh !important; top: 0 !important; }
 
-/* --- CAMBIOS EN VENTANA DE CONFIGURACIÓN --- */
+/* Settings window. */
 .jfm-settings-description { font-size: 14px; color: #aaa; margin-top: 0; margin-bottom: 15px; }
 .jfm-text-input {
     width: 350px; /* Ancho reducido */
@@ -558,7 +554,6 @@ body.jfm-fullscreen-active #jfm-side-panel { height: 100vh !important; top: 0 !i
     font-size: 14px;
     padding: 0 10px;
 }
-/* En jm_style.css, reemplaza esta regla: */
 .jfm-text-input:focus {
     outline: none; /* Elimina el contorno blanco/azul por defecto */
     border-color: #586972; /* Mantiene el color del borde al hacer clic */
@@ -686,7 +681,6 @@ body.jfm-fullscreen-active #jfm-side-panel { height: 100vh !important; top: 0 !i
     gap: 4px;
     color: #ddd;
 }
-/* --- CAMBIO: Estilo de las teclas de atajos actualizado --- */
 .jfm-shortcuts-list kbd {
     background-color: #404040; /* Nuevo color de fondo */
     border: none;              /* Borde eliminado */
@@ -700,7 +694,6 @@ body.jfm-fullscreen-active #jfm-side-panel { height: 100vh !important; top: 0 !i
 
 /* extension/jm_style.css */
 
-/* REEMPLAZA TODO EL BLOQUE DE ESTILOS DEL ASISTENTE CON ESTE */
 
 /* --- ESTILOS PARA EL ASISTENTE INTELIGENTE DE SUBTÍTULOS (DISEÑO FINAL V2) --- */
 
@@ -839,7 +832,6 @@ body.jfm-fullscreen-active #jfm-side-panel { height: 100vh !important; top: 0 !i
     align-items: center;
     text-align: left;
     cursor: pointer;
-    /* --- AQUÍ ESTÁ LA MAGIA --- */
     min-height: 30px; /* 1. La altura mínima absoluta es 30px. */
     padding: 5px 15px; /* 2. Un padding vertical PEQUEÑO para que no se sienta apretado. */
     box-sizing: border-box; /* 3. Asegura que el padding se incluya dentro de los 30px, no que se sume. */
@@ -897,7 +889,7 @@ body.jfm-fullscreen-active #jfm-side-panel { height: 100vh !important; top: 0 !i
 /* ========== AJUSTES FINALES DE INTEGRACIÓN CON JELLYFIN ========== */
 /* =================================================================== */
 
-/* --- SOLUCIÓN 1: Ocultar botón de subtítulos redundante --- */
+/* Hide duplicate subtitle controls in the player overlay. */
 .btnSubtitles {
     display: none !important;
 }
@@ -920,7 +912,7 @@ body.jfm-fullscreen-active #jfm-side-panel { height: 100vh !important; top: 0 !i
      border-color: #586972 !important;
 }
 
-/* --- ESTILOS PARA AGRUPACIÓN DE PALABRAS (UNIÓN VISUAL DEFINITIVA) --- */
+/* Word group styling. */
 
 .jfm-clickable-word.group-learning,
 .jfm-clickable-word.group-mined {

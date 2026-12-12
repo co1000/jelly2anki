@@ -1,62 +1,50 @@
 # Jelly2Anki
 
-Jelly2Anki añade herramientas para minar frases y clips de Jellyfin y convertirlos en tarjetas de Anki. El proyecto está en fase alpha; este repositorio contiene el código fuente de la extensión, el backend local y el addon de Anki.
+Jelly2Anki ayuda a convertir frases y clips de videos de Jellyfin en tarjetas de Anki. La extensión muestra subtítulos interactivos para seleccionar palabras y crear tarjetas sin salir del reproductor.
 
-> **Estado:** alpha experimental. El `.ankiaddon` actual se compiló y probó desde una extracción limpia: abre la ventana, inicia el backend, responde en `/api/health` y cierra Node al salir. También pasaron la auditoría de npm y las pruebas locales. Aún falta probar la instalación y el flujo completo en una máquina limpia con Anki y Jellyfin; consulta [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) antes de publicar. El release público `v1.0.0-beta` es antiguo y no corresponde a este código.
+**Estado:** versión alpha para Windows. Algunas funciones pueden tener errores. Haz una copia de seguridad de tu colección de Anki antes de probarla.
 
-## Componentes
+## Requisitos
 
-- `extension/`: extensión MV3 para navegadores Chromium.
-- `backend/`: servidor Node.js, microservicios Python y compilación del ejecutable. El servidor escucha solo en `127.0.0.1:3000`.
-- `anki-addon/`: código fuente y metadatos del addon de Anki.
+- Anki de escritorio con AnkiConnect instalado.
+- Jellyfin abierto en Chrome, Edge o Brave.
+- Node.js 20 o posterior y FFmpeg disponibles en `PATH`.
+- Para las funciones de enriquecimiento con IA, una clave propia de Gemini. La búsqueda de imágenes puede usar opcionalmente una clave de Serper.
 
-La app Android no forma parte de este repositorio de alpha.
+La extensión permite configurar las rutas locales de medios y el perfil de Anki. El backend se ejecuta en el equipo y escucha únicamente en `127.0.0.1:3000`.
 
-## Requisitos conocidos
+## Instalación
 
-- Anki de escritorio y AnkiConnect.
-- Jellyfin en navegador Chromium.
-- Node.js 20 o posterior en `PATH` y FFmpeg en `PATH`.
-- Para compilar desde el código: Python 3.11, Node.js 20 o posterior y Windows PowerShell.
-- Para enriquecer tarjetas con IA, una clave Gemini propia. La búsqueda de imágenes requiere opcionalmente `SERPER_API_KEY` como variable de entorno.
-- La configuración de las rutas de medios y del perfil de Anki se realiza localmente; no publiques `user_config.json`, bases de datos ni claves.
+Descarga `jelly2anki.ankiaddon` y `jelly2anki-extension.zip` desde [la versión alpha](https://github.com/co1000/jelly2anki/releases/tag/v2.2.1-alpha.1).
 
-El backend usa las listas públicas de vocabulario incluidas en `backend/database/user_files`.
+1. Instala AnkiConnect y FFmpeg.
+2. En Anki, instala el archivo `.ankiaddon` y reinicia Anki.
+3. Descomprime la extensión en una carpeta permanente. Abre `chrome://extensions`, activa el modo desarrollador y selecciona **Cargar descomprimida**. En Edge o Brave, usa la página de extensiones equivalente.
+4. En Anki, abre **Herramientas > Jelly2Anki > Abrir Backend** y espera a que el estado indique que está en ejecución.
+5. Abre Jellyfin en el navegador y configura Jelly2Anki desde la extensión.
 
-## Instalación Alpha
+Para usar las funciones de enriquecimiento de tarjetas, el tipo de nota de Anki debe incluir el campo `Ingles`. Los campos `Definiciones`, `Notas`, `FraseEjemplo`, `TraduccionEjemplo` y `NotaImagen` se usan cuando están disponibles.
 
-Cuando se publique un nuevo release, descarga `jelly2anki.ankiaddon` y `jelly2anki-extension.zip` desde sus archivos adjuntos. No reutilices los adjuntos del release `v1.0.0-beta`.
+Para desinstalar Jelly2Anki, elimina el addon desde Anki y la extensión desde la página de extensiones del navegador. Para borrar también la configuración y el progreso local, cierra el Backend y elimina `%APPDATA%\JellyfinMiner`.
 
-1. Instala AnkiConnect y FFmpeg. Instala el tipo de nota que Jelly2Anki requiere y confirma sus nombres de campo.
-2. Instala el archivo `.ankiaddon` desde Anki y reinicia Anki.
-3. Descomprime la extensión en una carpeta permanente. En `chrome://extensions`, activa el modo desarrollador y carga esa carpeta como extensión sin empaquetar.
-4. En Anki, abre `Herramientas > Jelly2Anki > Abrir Backend` y espera a que indique que está en ejecución.
-5. Abre Jellyfin en Chrome, Edge o Brave; desde la configuración de Jelly2Anki define tus rutas locales de medios y perfil.
+## Compilar desde el código
 
-Para quitarla, desinstala el addon desde Anki, elimina la extensión desde `chrome://extensions` y, si deseas borrar también el progreso/configuración, elimina `%APPDATA%\\JellyfinMiner` después de cerrar el Backend.
-
-El addon se ejecuta en Windows. No instales directamente `anki-addon/`: el build empaqueta el ejecutable del Backend con las dependencias Python.
-
-## Compilar
-
-Desde PowerShell, en la raíz del repositorio:
+Se necesita Windows PowerShell, Python 3.11 y Node.js 20 o posterior. Desde la raíz del repositorio, ejecuta:
 
 ```powershell
 .\build-release.ps1 -PythonExecutable "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"
 ```
 
-El script instala las dependencias bloqueadas, ejecuta auditoría y pruebas, compila el Backend y genera los dos paquetes dentro de `artifacts/`. Para ejecutar solo las pruebas, usa `npm ci` y `npm test` dentro de `backend`, y después `python -m unittest discover -s tests` allí.
+Para ejecutar las pruebas, usa `npm ci` y `npm test` dentro de `backend`, y luego `python -m unittest discover -s tests` en esa misma carpeta.
 
-## Privacidad y seguridad
+## Privacidad
 
-El backend trabaja con Jellyfin, AnkiConnect y archivos locales. No lo expongas a la red: mantenlo ligado a `127.0.0.1`. La configuración local y el progreso de palabras pueden contener rutas o datos del usuario.
+La configuración, las rutas y el progreso se guardan localmente. No expongas el backend a Internet ni compartas archivos de configuración, claves, registros con datos personales o contenido de tus videos.
 
-La extensión envía las peticiones al service worker, que solo admite solicitudes iniciadas desde páginas Jellyfin y al origen exacto `http://127.0.0.1:3000`; el backend no habilita CORS. No se debe interpretar esto como una auditoría de seguridad completa.
+Las funciones de Gemini y Serper son opcionales y requieren claves propias. Configúralas localmente; no añadas claves al repositorio.
 
-Las funciones opcionales requieren claves propias del usuario. No añadas claves al repositorio; Gemini se configura en el addon y Serper se lee de `SERPER_API_KEY`.
+## Ayuda
 
-## Reportar problemas
+Al reportar un problema, incluye las versiones de Anki, Jellyfin, el navegador y Windows, además de los pasos para reproducirlo. Elimina datos personales y claves de cualquier registro adjunto.
 
-Incluye versión de Anki, navegador, sistema operativo, versión de Jellyfin y pasos para reproducir. Elimina rutas personales, claves, logs con datos privados y contenido de medios antes de adjuntar diagnósticos.
-
-Jelly2Anki es software experimental y se proporciona sin garantía. Consulta [LICENSE](LICENSE).
+Jelly2Anki es software experimental y se proporciona sin garantía. Consulta la [licencia](LICENSE).

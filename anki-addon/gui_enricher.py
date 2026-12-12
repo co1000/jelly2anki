@@ -1,4 +1,3 @@
-# gui_enricher.py (Versión final con ventanas centradas)
 from aqt.qt import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
     QTextEdit, QProgressBar, QTabWidget, QWidget, QFormLayout, QFrame, QSpacerItem, QSizePolicy,
@@ -6,7 +5,6 @@ from aqt.qt import (
     QIcon
 )
 import os
-# Eliminamos showInfo y showWarning porque ya no se usan, y también restoreGeom/saveom
 from aqt.utils import showInfo
 
 # Justo después de las importaciones de aqt.utils
@@ -88,7 +86,6 @@ class EnricherDialog(QDialog):
     }
 
     def __init__(self, browser, note_ids):
-        # --- CAMBIO: El padre ahora es la ventana del explorador ---
         super().__init__(browser)
         self.browser = browser
         self.note_ids = note_ids
@@ -98,8 +95,6 @@ class EnricherDialog(QDialog):
         self.setWindowTitle(f"Enriquecedor IA para {len(note_ids)} tarjetas")
         self.setFixedSize(850, 400)
 
-        # --- CAMBIO: Eliminamos restoreGeom y saveGeom ---
-        # Ya no guardaremos ni restauraremos la geometría.
 
         addon_dir = os.path.dirname(__file__)
         icon_path = os.path.join(addon_dir, "icons", "icono_ia.png")
@@ -112,7 +107,6 @@ class EnricherDialog(QDialog):
         tabs = QTabWidget()
         main_layout.addWidget(tabs)
 
-        # Pestañas (sin cambios en su contenido)
         generate_tab = QWidget()
         generate_layout = QHBoxLayout(generate_tab)
         tasks_group = QGroupBox("1. Seleccionar Campos a Rellenar")
@@ -161,7 +155,6 @@ class EnricherDialog(QDialog):
         prompts_layout = QFormLayout(scroll_content)
         prompts_layout.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapAllRows) # Mejora el ajuste de texto
 
-        # Reemplaza el bloque 'self.prompt_edits = { ... }' por este:
         self.prompt_edits = {
             "definition_instruction": QLineEdit(self.config["prompts"].get("definition_instruction", self.DEFAULT_PROMPTS["definition_instruction"])),
             "notes_instruction": QTextEdit(self.config["prompts"].get("notes_instruction", self.DEFAULT_PROMPTS["notes_instruction"])),
@@ -209,7 +202,6 @@ class EnricherDialog(QDialog):
         self.generate_button.clicked.connect(self.on_generate)
         self.close_button.clicked.connect(self.accept)
 
-        # --- CAMBIO: Centrar la ventana al crearla ---
         center_on_parent(self, self.browser)
 
     def save_config(self):
@@ -259,8 +251,5 @@ class EnricherDialog(QDialog):
         )
         self.enricher.run(payload)
 
-        # --- CAMBIO: Centrar la ventana de progreso antes de mostrarla ---
         center_on_parent(self.progress_dialog, self)
         self.progress_dialog.exec()
-
-    # --- CAMBIO: Eliminamos closeEvent porque ya no usamos saveGeom ---

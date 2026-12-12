@@ -50,7 +50,6 @@ def scrape_reverso():
 
 def run_server():
     """Función para iniciar el servidor Waitress."""
-    # --- CAMBIO AQUÍ ---
     print("🚀 Microservicio de Scraping en Python listo en http://127.0.0.1:5002")
     serve(app, host='127.0.0.1', port=5002)
 

@@ -1,4 +1,3 @@
-# backend/image_service.py (Versión FINAL: Google Serper + Filtro de Integridad)
 
 from flask import Flask, request, jsonify
 from waitress import serve

@@ -74,13 +74,11 @@ function updateWordInCache(lemma, status) {
     // Si el estado es 'system' (o cualquier otro), simplemente se elimina de las listas, que es lo correcto.
 }
 
-// --- AÑADE ESTA NUEVA FUNCIÓN ---
 function updatePhraseInCache(phrase, status) {
     if (status === 'mined') {
         minedPhrases.add(phrase.toLowerCase());
     }
 }
-// --- FIN ---
 
 async function loadDatabases(wordStatusDbPath, getUserConfigFunc) {
     if (isLoaded) return;
@@ -110,14 +108,11 @@ async function loadDatabases(wordStatusDbPath, getUserConfigFunc) {
                 try {
                     const morphDb = new Database(ankiMorphsDbPath, { readonly: true });
 
-                    // --- CORRECCIÓN FINAL v2 ---
-                    // Tabla: 'morphs', Columna: 'lemma'
-                    // Lógica: La palabra es conocida si tiene un intervalo de aprendizaje > 0
+                    // Treat words with a positive learning interval as known.
                     const query = "SELECT lemma FROM morphs WHERE highest_lemma_learning_interval > 0";
 
                     const morphs = morphDb.prepare(query).all();
                     knownAnkiMorphsWords = new Set(morphs.map(m => m.lemma));
-                    // --- FIN DE LA CORRECCIÓN ---
 
                     console.log(`[vocabService] ✅ ¡Éxito! Cargadas ${knownAnkiMorphsWords.size} palabras conocidas desde AnkiMorphs.`);
                 } catch (e) {
@@ -150,14 +145,12 @@ function analyzeLine(text, studentLevel = 'B1') {
         learning: []
     };
 
-    // --- AÑADE ESTE BLOQUE AL PRINCIPIO DE analyzeLine, ANTES DEL forEach ---
     const textLower = text.toLowerCase();
     minedPhrases.forEach(phrase => {
         if (textLower.includes(phrase)) {
             analysis.mined.push(phrase);
         }
     });
-    // --- FIN ---
 
     const uniqueWordsInLine = new Set(text.match(/\b[a-zA-Z'-]+\b/g) || []);
 
@@ -168,7 +161,7 @@ function analyzeLine(text, studentLevel = 'B1') {
         const lemma = getLemma(cleanWord.toLowerCase());
         if (easyWords.has(lemma)) return;
 
-        // --- JERARQUÍA CORREGIDA Y DEFINITIVA ---
+        // Apply status precedence to each word.
 
         // FILTRO 1 (Máxima Prioridad): ¿Ya la dominas en Anki o manualmente? IGNORAR.
         if (knownAnkiMorphsWords.has(lemma) || knownManualWords.has(lemma)) {

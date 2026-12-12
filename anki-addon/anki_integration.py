@@ -1,4 +1,3 @@
-# anki_integration.py (Versión con Microservicios y nueva lógica de búsqueda visual)
 import os
 import json
 import threading
@@ -104,10 +103,6 @@ class AnkiEnricher(QObject):
                 self.signals.progress_update.emit(i + 1, total)
                 note = self.mw.col.get_note(nid)
 
-                # --- CAMBIO 1: Asegurarnos de tener la PALABRA real para la IA ---
-                # Si tu campo donde está la palabra a estudiar se llama "Palabra", ponlo aquí.
-                # Si se llama "Ingles", déjalo como note["Ingles"].
-                # No uses "Definiciones" aquí porque si está vacío, el código se detiene.
                 target_word = note["Ingles"]
                 source_sentence = note["Ingles"]
 
@@ -172,7 +167,7 @@ class AnkiEnricher(QObject):
                     else:
                         self.signals.log_message.emit("  - AVISO: Se omitió TraduccionEjemplo.")
 
-                # 3. GENERAR IMAGEN (CAMBIO CRUCIAL AQUÍ)
+                # Save generated images in Anki's media collection.
                 if payload.tasks_to_run.get("NotaImagen"):
                     try:
                         anki_media_path = os.path.join(self.mw.pm.profileFolder(), "collection.media")

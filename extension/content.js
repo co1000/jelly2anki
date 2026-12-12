@@ -9,17 +9,13 @@ if (isJellyfinPage) {
             return;
         }
 
-        // --- NUEVO CÓDIGO PARA INYECTAR CSS ---
         // Inyecta el CSS solo si la extensión está activada
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.type = 'text/css';
         link.href = chrome.runtime.getURL('jm_style.css');
         (document.head || document.documentElement).appendChild(link);
-        // --- FIN DEL NUEVO CÓDIGO ---
-
-        // El resto de tu código de content.js va debajo
-        console.log("🚀 Jellyfin Sentence Miner vFINAL-FIX activado!");
+        console.log("Jelly2Anki extension active.");
 
         // --- VARIABLES GLOBALES DE ESTADO ---
         let uiInjected = false;
@@ -42,10 +38,8 @@ if (isJellyfinPage) {
         let wordCursorIndex = -1;
         let currentWordSpans = [];
         let temporaryLearningWords = new Set();
-        // --- INICIO DE NUEVAS VARIABLES (SIMPLIFICADO) ---
         let temporaryWordGroupIds = new Set(); // Un único Set para guardar los IDs de las palabras agrupadas
-        let minedWordGroups = []; // <-- VUELVE A AÑADIR ESTA LÍNEA
-        // --- FIN DE NUEVAS VARIABLES ---
+        let minedWordGroups = [];
         let isSettingsModalOpen = false;
         let subtitleAssistantActive = false;
         let nativeSubsDisabled = false;
@@ -57,12 +51,11 @@ if (isJellyfinPage) {
         let currentlyHighlightedSpan = null;
         let dictionaryPausedVideo = false;
 
-        // --- IDENTIFICadores DE PROCESOS PARA LIMPIEZA ---
+        // Handles used to clean up observers and timers.
         let subtitleObserver = null;
         let forceHideIntervalId = null;
         let globalTooltip = null;
 
-        // REEMPLAZA TU setInterval CON ESTE
         setInterval(() => {
             const inVideoPlayer = !!(document.getElementById('videoOsdPage') && document.querySelector('.htmlvideoplayer'));
 
@@ -82,7 +75,6 @@ if (isJellyfinPage) {
         }, 500);
 
 
-        // AÑADE ESTA FUNCIÓN COMPLETA
         function forceDisableNativeSubtitlesPreference() {
             try {
                 for (const key in localStorage) {
@@ -105,36 +97,22 @@ if (isJellyfinPage) {
         }
 
 
-        // ====================================================================
-        // =================== NUEVO ASISTENTE DE SUBTÍTÍTULOS ==================
-        // ====================================================================
-
-    // extension/content.js
-
-    // DENTRO de la función createSubtitleAssistantUI
+        // Subtitle assistant.
 
     function createSubtitleAssistantUI() {
         const overlay = document.createElement('div');
         overlay.id = 'jfm-subtitle-assistant-overlay';
         overlay.innerHTML = `<div class="jfm-sa-content-box" id="jfm-sa-content-box"></div>`;
 
-        // --- ¡AQUÍ ESTÁ LA SOLUCIÓN! ---
-        // Añadimos un event listener para el evento 'wheel' (la rueda del ratón).
         overlay.addEventListener('wheel', (event) => {
-            // event.stopPropagation() detiene la propagación del evento.
-            // Esto significa que el evento 'wheel' se "consume" aquí y no
-            // sigue "burbujeando" hacia arriba en el DOM, por lo que nunca
-            // llegará al listener del reproductor de video de Jellyfin que
-            // controla el volumen.
+            // Prevent the wheel event from reaching Jellyfin's video controls.
             event.stopPropagation();
         });
-        // --- FIN DE LA SOLUCIÓN ---
 
         document.body.appendChild(overlay);
         return overlay;
     }
 
-        // REEMPLAZA ESTA FUNCIÓN COMPLETA
         function updateAssistantUI(state, data = {}) {
             const contentBox = document.getElementById('jfm-sa-content-box');
             if (!contentBox) return;
@@ -142,9 +120,6 @@ if (isJellyfinPage) {
             let html = '';
             switch (state) {
             case 'loading':
-                // --- CÓDIGO MODIFICADO ---
-                // Reemplazamos el spinner simple por la estructura del anillo de progreso SVG,
-                // idéntica a la que ya usas en el panel.
                 html = `
                     <div class="jfm-loader-container">
                         <div class="jfm-progress-ring-container">
@@ -155,16 +130,9 @@ if (isJellyfinPage) {
                         </div>
                         <p class="jfm-sa-message">${data.message || 'Buscando subtítulos...'}</p>
                     </div>`;
-                // --- FIN DEL CÓDIGO MODIFICADO ---
                 break;
-    // extension/content.js
-
-    // DENTRO de la función updateAssistantUI
-
-    // ...
             case 'selection':
                 let optionsHtml = '';
-                // --- CAMBIO 1: Eliminamos el atributo 'title' de las opciones ---
                 data.choices.forEach((choice, index) => {
                     optionsHtml += `<div class="jfm-sa-dropdown-option" data-index="${index}">${choice.label}</div>`;
                 });
@@ -173,7 +141,6 @@ if (isJellyfinPage) {
                     <div class="jfm-sa-selection-menu">
                         <span class="jfm-sa-label">Selecciona un subtítulo</span>
                         <div class="jfm-sa-dropdown-container">
-                            <!-- CAMBIO 2: Eliminamos el atributo 'title' del botón principal -->
                             <div class="jfm-sa-dropdown-current">
                                 <span class="jfm-sa-dropdown-text">Elige una opción...</span>
                                 <span class="jfm-sa-dropdown-arrow">▼</span>
@@ -221,8 +188,6 @@ if (isJellyfinPage) {
                             // Actualizamos visualmente el botón principal
                             const currentDisplayText = currentButton.querySelector('.jfm-sa-dropdown-text');
                             if (currentDisplayText) currentDisplayText.textContent = choice.label;
-                            // --- CAMBIO 3: Eliminamos esta línea ---
-
                             // Cerramos el menú
                             dropdownContainer.classList.remove('is-open');
 
@@ -237,14 +202,11 @@ if (isJellyfinPage) {
                             })
                             .then(res => res.json())
                             .then(result => {
-                                // --- ¡¡¡AQUÍ ESTÁ EL CAMBIO!!! ---
-                                // En lugar de mostrar 'success', cerramos el asistente directamente.
                                 if (result.success) {
                                     endSubtitleAssistant(true); // <-- LLAMADA DIRECTA, SIN ESPERA
                                 } else {
                                     throw new Error(result.error || 'Error desconocido');
                                 }
-                                // --- FIN DEL CAMBIO ---
                             })
                             .catch(err => {
                                 updateAssistantUI('error', { message: `Error al crear el archivo: ${err.message}` });
@@ -265,12 +227,7 @@ if (isJellyfinPage) {
             subtitleAssistantActive = false;
 
             if (shouldLoadMiner) {
-                // --- ¡¡¡AQUÍ ESTÁ LA SOLUCIÓN!!! ---
-                // Después de que el asistente ha hecho su trabajo (como extraer un .srt),
-                // volvemos a forzar la preferencia de Jellyfin a "apagado".
-                // Esto anula cualquier cambio automático que Jellyfin haya hecho al detectar el nuevo archivo.
                 forceDisableNativeSubtitlesPreference();
-                // --- FIN DE LA SOLUCIÓN ---
 
                 // Ahora que sabemos que existe un .srt, procedemos con la carga normal.
                 setupSubtitleObserver();
@@ -305,10 +262,8 @@ if (isJellyfinPage) {
                         endSubtitleAssistant(true);
                         break;
                     case 'auto_extracted':
-                        // --- ¡¡¡AQUÍ ESTÁ EL SEGUNDO CAMBIO!!! ---
                         console.log("[Sub-Assistant] Subtítulo extraído automáticamente.");
-                        endSubtitleAssistant(true); // <-- LLAMADA DIRECTA, SIN ESPERA
-                        // --- FIN DEL SEGUNDO CAMBIO ---
+                        endSubtitleAssistant(true);
                         break;
                     case 'selection_required':
                         console.log("[Sub-Assistant] Se requiere selección del usuario.");
@@ -541,7 +496,7 @@ if (isJellyfinPage) {
                 }
             };
 
-            // --- INICIO DEL BLOQUE DE CLICS DEL PANEL (VERSIÓN FINAL) ---
+            // Handle clicks in the subtitle panel.
             const panelContent = document.getElementById('jfm-panel-content');
             if (panelContent) {
                 panelContent.addEventListener('mousedown', (e) => {
@@ -575,7 +530,6 @@ if (isJellyfinPage) {
                     showDictionaryPopup(wordText.toLowerCase(), rect, 'panel');
                 });
             }
-            // --- FIN DEL BLOQUE DE CLICS DEL PANEL ---
             document.getElementById('jfm-active-subtitle-display').addEventListener('mousedown', (e) => unifiedClickListener(e, 'subtitles'));
 
             setupPanelEventListeners();
@@ -653,7 +607,7 @@ if (isJellyfinPage) {
             temporaryLearningWords = new Set();
             temporaryWordGroupIds = new Set();
             dictionaryPausedVideo = false;
-            minedWordGroups = []; // <-- VUELVE A AÑADIR ESTA LÍNEA
+            minedWordGroups = [];
 
             console.log("Limpieza completa. Listo para el próximo video.");
         }
@@ -758,7 +712,6 @@ if (isJellyfinPage) {
         function updateActiveSubtitleLine() { const videoCurrentTime = document.querySelector('.htmlvideoplayer video, .htmlvideoplayer')?.currentTime; if (videoCurrentTime === undefined) return; let activeCueIndex = -1, lastPassedCueIndex = -1; for (let i = 0; i < allCuesCache.length; i++) { const cue = allCuesCache[i]; if (cue.startTime <= videoCurrentTime) { lastPassedCueIndex = i; } if (videoCurrentTime >= cue.startTime && videoCurrentTime < cue.endTime) { activeCueIndex = i; break; } } const finalIndexToShow = activeCueIndex !== -1 ? activeCueIndex : lastPassedCueIndex; if (finalIndexToShow !== lastActiveCueIndex) { renderSubtitleState(finalIndexToShow, false); } }
         function forceUpdateActiveSubtitleLine(instantScroll = false) { const videoCurrentTime = document.querySelector('.htmlvideoplayer video, .htmlvideoplayer')?.currentTime; if (videoCurrentTime === undefined) return; let activeCueIndex = -1, lastPassedCueIndex = -1; for (let i = 0; i < allCuesCache.length; i++) { const cue = allCuesCache[i]; if (cue.startTime <= videoCurrentTime) { lastPassedCueIndex = i; } if (videoCurrentTime >= cue.startTime && videoCurrentTime < cue.endTime) { activeCueIndex = i; break; } } const finalIndexToShow = activeCueIndex !== -1 ? activeCueIndex : lastPassedCueIndex; renderSubtitleState(finalIndexToShow, instantScroll); }
 
-        // Reemplaza la función generateLineHTML por completo
         function generateLineHTML(cue, analysis, cueIndex) {
             analysis = analysis || { mined: [], difficult: [], learning: [] };
 
@@ -768,7 +721,6 @@ if (isJellyfinPage) {
 
             let wordObjects = [];
             let wordCounter = 0;
-            // --- CAMBIO: La regex ahora también captura corchetes como un grupo separado ---
             cleanText.split(/(\s+|[.,!?()"-]|\[|\])/g).filter(Boolean).forEach(part => {
                 const isWord = /\w/.test(part.replace(/['-]/g, ''));
                 wordObjects.push({ text: part, isWord: isWord, id: isWord ? `${cueIndex}-${wordCounter}` : null });
@@ -830,7 +782,6 @@ if (isJellyfinPage) {
 
             // 5. Construir el HTML
             return wordObjects.map(wo => {
-                // --- CAMBIO: Añadir manejo especial para corchetes ---
                 if (wo.text === '[' || wo.text === ']') {
                     return `<span class="jfm-bracket">${wo.text}</span>`;
                 }
@@ -858,7 +809,6 @@ if (isJellyfinPage) {
             }).join('');
         }
 
-        // Reemplaza renderSubtitleState
         function renderSubtitleState(newIndex, instantScroll = false) {
             wordCursorIndex = -1;
             currentWordSpans = [];
@@ -943,7 +893,6 @@ if (isJellyfinPage) {
         function loadWordsView() { const panelContent = document.getElementById("jfm-panel-content"); if (!currentVideoWordAnalysis) { panelContent.innerHTML = `<div class="jfm-loader-container"><p>Primero, mira un video para analizar las palabras.</p></div>`; return; } panelContent.innerHTML = createWordsViewHTML(currentVideoWordAnalysis); document.getElementById("pill-easy").addEventListener("click", () => toggleWordSectionVisibility("easy")); document.getElementById("pill-difficult").addEventListener("click", () => toggleWordSectionVisibility("difficult")); document.getElementById("pill-unexamined").addEventListener("click", () => toggleWordSectionVisibility("unexamined")); }
         function toggleWordSectionVisibility(sectionId) { document.getElementById(`section-${sectionId}`)?.classList.toggle("hidden"); document.getElementById(`pill-${sectionId}`)?.classList.toggle("dimmed"); }
 
-        // Reemplaza la función handleCreateCard por completo
         function handleCreateCard() {
             const cardIcon = document.getElementById("jfm-create-card-icon");
             if (cardIcon.classList.contains("loading")) return;
@@ -967,8 +916,6 @@ if (isJellyfinPage) {
                  showNotification("No active line to mine from.", "info");
                  return;
             }
-
-            // --- INICIO DE LA LÓGICA DE MINADO MÚLTIPLE ---
 
             // 1. Recopilar TODOS los objetivos potenciales (palabras y grupos)
             const allTargets = new Map();
@@ -1092,7 +1039,6 @@ if (isJellyfinPage) {
         function createToggleButton() { const button = document.createElement("div"); button.id = "jfm-toggle-button"; button.className = "lln-toggle-vertical-view"; button.innerHTML = `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 640 640"><path fill="#fff" d="M524.8 288h-409.6c-17.664 0-19.2 14.304-19.2 32s1.536 32 19.2 32h409.6c-17.664 0-19.2-14.304-19.2-32s-1.536-32-19.2-32zM524.8 416h-409.6c-17.664 0-19.2 14.304-19.2 32s1.536 32 19.2 32h409.6c-17.664 0 19.2-14.304 19.2-32s-1.536-32-19.2-32zM115.2 224h409.6c-17.664 0-19.2 14.304-19.2-32s-1.536-32-19.2-32h-409.6c-17.664 0-19.2 14.304-19.2 32s1.536 32 19.2 32z"></path></svg>`; return button; }
         function isElementInScrollView(element, container) { if (!element || !container) return false; const { top, bottom } = element.getBoundingClientRect(); const { top: containerTop, bottom: containerBottom } = container.getBoundingClientRect(); return top >= containerTop && bottom <= containerBottom; }
 
-        // Reemplaza populateSubtitlePanel
         function populateSubtitlePanel(cues, analysisResults) {
             const panelContent = document.getElementById("jfm-panel-content");
             if (!panelContent) return;
@@ -1281,7 +1227,6 @@ if (isJellyfinPage) {
         function createVocabTestView(data) { const levels = data.tiers; const processedExampleHTML = data.exampleHTML; let rowsHTML = ''; levels.forEach(tier => { rowsHTML += ` <div class="jfm-vt-row" data-level="${tier.level}"> <div class="jfm-vt-level">${tier.level.toUpperCase()}</div> <div class="jfm-vt-words"> ${tier.words.map(w => `<span>${w}</span>`).join('')} </div> </div>`; }); return ` <div class="jfm-vocab-level-modal" onclick="event.stopPropagation()"> <div class="jfm-settings-header"> <h2>Establecer nivel de vocabulario</h2> <span class="jfm-settings-close-btn">&times;</span> </div> <div class="jfm-vocab-test-modal-lr"> <div class="jfm-vt-left-column"> <div class="jfm-vt-instructions"> A continuación se presentan palabras de dificultad creciente. Haga clic en la última fila donde pueda entender todas las palabras (desplácese para ver todo). </div> <div class="jfm-vt-word-list"> <div class="jfm-vt-selection-line"></div> ${rowsHTML} </div> <div class="jfm-vt-left-column-spacer"></div> </div> <div class="jfm-vt-right-column"> <p class="jfm-vt-example-label">Texto de ejemplo:</p> <div class="jfm-vt-example-text-container">${processedExampleHTML}</div> <div class="jfm-vt-footer"> <button class="jfm-vt-set-level-btn">Establecer nivel de vocabulario</button> </div> </div> </div> </div>`; }
         function updateTranslationSettingsUI() { const method = localStorage.getItem('jfmTranslationMethod') || 'disabled'; const visibilityContainer = document.getElementById('jfm-visibility-option-container'); const batchSizeContainer = document.getElementById('jfm-batch-size-option-container'); if (!visibilityContainer || !batchSizeContainer) return; visibilityContainer.classList.add('jfm-settings-hidden'); batchSizeContainer.classList.add('jfm-settings-hidden'); if (method === 'batch-realtime') { visibilityContainer.classList.remove('jfm-settings-hidden'); batchSizeContainer.classList.remove('jfm-settings-hidden'); } else if (method === 'preload-all') { visibilityContainer.classList.remove('jfm-settings-hidden'); } }
 
-        // Reemplaza handleWordGrouping
         function handleWordGrouping(span) {
             const cueIndex = span.closest('[data-cue-index]').dataset.cueIndex;
             const wordId = span.dataset.wordId; // Usamos el data-attribute que ya existe
@@ -1537,9 +1482,7 @@ if (isJellyfinPage) {
             if (!dictionaryPopup) return;
             pauseVideoForDictionary();
             currentPopupWord = word;
-            // --- CAMBIO ---
             positionPopup(rect, source); // Pasamos el source a positionPopup
-            // --- FIN CAMBIO ---
             document.body.classList.add('jfm-dictionary-open');
             dictionaryPopup.style.display = 'flex';
 
@@ -1654,7 +1597,7 @@ if (isJellyfinPage) {
                 dictionaryPopup.style.left = `${finalLeft}px`;
 
             } else {
-                // --- LÓGICA ANTIGUA PARA EL SUBTÍTULO INFERIOR (SIN CAMBIOS) ---
+                // Position the popup above the lower subtitle bar.
                 let finalTop = rect.top - popupHeight - spacing;
                 let finalLeft = rect.left + (rect.width / 2) - (popupWidth / 2);
                 const screenWidth = window.innerWidth;

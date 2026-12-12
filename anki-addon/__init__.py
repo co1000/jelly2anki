@@ -77,7 +77,6 @@ class JellyfinMinerManager:
         try:
             tooltip(f"Abriendo Backend...")
 
-            # --- INICIO DEL CAMBIO: OBTENER Y PASAR GEOMETRÍA DE ANKI ---
             anki_geometry = mw.geometry()
             # Creamos una lista de argumentos para el ejecutable
             args = [
@@ -92,7 +91,6 @@ class JellyfinMinerManager:
                 subprocess.Popen(args, creationflags=subprocess.DETACHED_PROCESS, close_fds=True)
             else:
                 subprocess.Popen(args)
-            # --- FIN DEL CAMBIO ---
 
         except Exception as e:
             showInfo(f"No se pudo iniciar el Backend: {e}")
@@ -195,9 +193,7 @@ if not hasattr(mw, "jellyfin_miner_manager_instance"):
 
 
 
-# ===================================================================
-# ========== INICIO DE LA NUEVA SECCIÓN: ENRIQUECEDOR DE IA ==========
-# ===================================================================
+# AI card enrichment
 
 # Importamos los componentes necesarios de Anki y de nuestros nuevos módulos
 from aqt.browser import Browser
@@ -266,9 +262,7 @@ def setup_browser_menu_for_enricher(browser: Browser):
 # Usamos el hook que se dispara DESPUÉS de que la toolbar está lista
 gui_hooks.browser_menus_did_init.append(setup_browser_menu_for_enricher)
 
-# ===================================================================
-# ========== INICIO DE LA SECCIÓN: GESTOR DE MICROSERVICIOS IA ==========
-# ===================================================================
+# Local service lifecycle
 
 import subprocess
 
@@ -289,7 +283,6 @@ def start_ia_microservices():
     for name, script_path in services_to_run.items():
         if os.path.exists(script_path):
             try:
-                # --- INICIO DE LA MEJORA DE LOGGING ---
                 # Redirigimos la salida de error a un archivo para poder depurar
                 log_file_path = os.path.join(addon_dir, f"{name.replace(' ', '_').lower()}_log.txt")
                 log_file = open(log_file_path, 'w')
@@ -306,7 +299,6 @@ def start_ia_microservices():
                 )
                 microservice_processes.append(process)
                 print(f"Jelly2Anki Add-on: Iniciado {name} con PID {process.pid}. Log en {log_file_path}")
-                # --- FIN DE LA MEJORA DE LOGGING ---
             except Exception as e:
                 print(f"Jelly2Anki Add-on: FALLÓ AL INICIAR {name}. Error: {e}")
         else:

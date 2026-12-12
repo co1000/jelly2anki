@@ -26,7 +26,6 @@ def translate_text():
         translator = GoogleTranslator(source='auto', target=target_lang)
         translated_texts_raw = translator.translate_batch(texts_to_translate)
 
-        # --- 2. INICIO DEL NUEVO CÓDIGO DE LIMPIEZA ---
         # Creamos una nueva lista para guardar los textos limpios
         cleaned_translations = []
         if translated_texts_raw: # Nos aseguramos de que la lista no esté vacía
@@ -34,10 +33,8 @@ def translate_text():
                 # Usamos BeautifulSoup para parsear el texto y obtener solo el contenido sin etiquetas
                 soup = BeautifulSoup(text, 'html.parser')
                 cleaned_translations.append(soup.get_text())
-        # --- FIN DEL NUEVO CÓDIGO DE LIMPIEZA ---
 
         logging.info("Traducción completada y limpiada con éxito.")
-        # --- 3. CAMBIO: Devolvemos la lista limpia en lugar de la original ---
         return jsonify({"translations": cleaned_translations})
 
     except Exception as e:

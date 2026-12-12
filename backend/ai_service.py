@@ -1,4 +1,3 @@
-# ai_service.py (Versión Final Definitiva)
 from flask import Flask, request, jsonify
 import requests, logging, re, json, time
 from waitress import serve
@@ -24,7 +23,7 @@ def get_card_enrichment():
     logging.info(f"Enviando petición a Gemini para la palabra: '{word}' (usando {len(api_keys)} claves)")
 
     last_error = None
-    # --- INICIO DE LA LÓGICA DE ROTACIÓN ---
+    # Try each configured API key until one succeeds.
     for api_key in api_keys:
         api_url = GEMINI_API_URL_TEMPLATE.format(api_key=api_key)
         headers = {"Content-Type": "application/json"}

@@ -1,5 +1,3 @@
-// backend/server.js (v4 - Guardado de Config Completo)
-
 process.on('uncaughtException', (err, origin) => { console.error('!! ERROR NO CONTROLADO !!', { error: err.stack, origin }); });
 console.log('--- [SERVER.JS SISTEMA 2 ESTADOS] Iniciando ---');
 
@@ -27,7 +25,6 @@ if (!fs.existsSync(APP_DATA_PATH)) {
 
 const CONFIG_PATH = path.join(APP_DATA_PATH, 'user_config.json');
 const wordStatusDbPath = path.join(APP_DATA_PATH, 'jfm_word_status.db');
-// --- Fin del bloque ---
 
 const miningDbPath = path.join(APP_DATA_PATH, 'mining.db');
 const legacyMiningDbPath = path.join(basePath, 'database', 'mining.db');
@@ -39,7 +36,6 @@ const ankiConnectUrl = 'http://127.0.0.1:8765';
 const wordStatusDb = new Database(wordStatusDbPath);
 wordStatusDb.exec(`CREATE TABLE IF NOT EXISTS word_status (lemma TEXT PRIMARY KEY, status TEXT NOT NULL CHECK(status IN ('hard', 'known', 'mined')));`); // <-- PequeÃ±a correcciÃ³n: AÃ±adir 'mined' al CHECK
 
-// --- INICIO DEL BLOQUE DE MIGRACIÃ“N ROBUSTO (v2) ---
 try {
     console.log('[DB Migration] Verificando estructura de la base de datos...');
 
@@ -98,7 +94,6 @@ try {
         console.error('[DB Migration] Â¡FALLO CRÃTICO! No se pudo restaurar la tabla original. Puede que necesites restaurar jfm_word_status.db desde una copia de seguridad.', restoreError);
     }
 }
-// --- FIN DEL BLOQUE DE MIGRACIÃ“N ROBUSTO (v2) ---
 
 console.log('âœ… Base de datos de estado de palabras (3-estados) verificada.');
 
@@ -793,7 +788,6 @@ app.post('/api/create-merged-card', (req, res) => {
     res.status(202).json({ message: "Solicitud de creaciÃ³n de tarjeta fusionada aceptada." });
 });
 
-// Reemplaza el endpoint /api/mine-text
 app.post('/api/mine-text', (req, res) => {
     const { target, context, sourceUrl, sourceTitle, deckName, tags } = req.body;
     if (!target || !context) {
