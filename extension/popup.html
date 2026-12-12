@@ -1,0 +1,59 @@
+<!-- extension/popup.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Jellyfin Miner Control</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="icons/icon48.png" alt="Jellyfin Miner Icon">
+            <h2>Anki Miner Control</h2>
+        </div>
+
+        <div class="section" id="jellyfin-section">
+            <h3>Jellyfin</h3>
+            <div class="control-row">
+                <span>Activar en Jellyfin</span>
+                <label class="switch">
+                    <input type="checkbox" id="toggleSwitch">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="section" id="web-miner-section">
+            <h3>Web Miner</h3>
+            <div class="form-row">
+                <label for="webDeckName">Nombre del mazo:</label>
+                <input type="text" id="webDeckName" placeholder="Minar Web">
+            </div>
+            <div class="form-row">
+                <label for="webTags">Etiquetas:</label>
+                <input type="text" id="webTags" placeholder="web, articles">
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="section" id="ai-section">
+            <h3>Asistente IA</h3>
+            <div class="form-row column">
+                <label for="aiPrompt">Prompt para IA:</label>
+                <textarea id="aiPrompt" rows="5"></textarea>
+                <small>Usa {word} y {context} como marcadores.</small>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button id="saveSettingsBtn">Guardar</button>
+            <span id="statusMessage"></span>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

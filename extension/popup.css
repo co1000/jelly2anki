@@ -1,0 +1,67 @@
+/* extension/popup.css */
+body {
+    font-family: sans-serif;
+    width: 220px;
+    margin: 0;
+    background-color: #212121;
+    color: #f1f1f1;
+}
+.container {
+    padding: 15px;
+    text-align: center;
+}
+img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+}
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* El interruptor (switch) - caja alrededor del slider */
+.switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: #0078d7; }
+input:checked + .slider:before { transform: translateX(22px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+/* --- NUEVOS ESTILOS PARA POPUP --- */
+body { width: 300px; }
+.header { text-align: center; margin-bottom: 10px; }
+.header h2 { font-size: 16px; margin: 5px 0 0 0; }
+hr { border: none; border-top: 1px solid #444; margin: 15px 0; }
+.section h3 { font-size: 14px; color: #aaa; margin: 0 0 10px 0; border-bottom: 1px solid #333; padding-bottom: 5px; }
+.form-row { display: flex; align-items: center; margin-bottom: 10px; }
+.form-row.column { flex-direction: column; align-items: stretch; }
+.form-row label { flex-basis: 110px; font-size: 13px; }
+.form-row.column label { margin-bottom: 5px; flex-basis: auto; }
+.form-row input[type="text"], .form-row textarea {
+    flex-grow: 1;
+    background-color: #333;
+    color: #f1f1f1;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 13px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.form-row small { font-size: 11px; color: #888; margin-top: 5px; }
+.footer { margin-top: 15px; text-align: center; }
+#saveSettingsBtn {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+#saveSettingsBtn:hover { background-color: #005a9e; }
+#statusMessage { font-size: 12px; margin-left: 10px; color: #4CAF50; }

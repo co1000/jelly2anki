@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Jelly2Anki",
+  "version": "2.2.1",
+  "description": "Mina oraciones en Jellyfin y en la web para Anki.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*",
+    "*://chatgpt.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "backend_bridge.js",
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Roboto-Regular.ttf",
+        "fonts/Roboto-Bold.ttf",
+        "icons/crear_tarjeta_icono.png",
+        "icons/configuracion.png",
+        "jm_style.css"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ]
+}

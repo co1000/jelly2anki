@@ -1,0 +1,14 @@
+{
+    "api_keys": [
+        "",
+        "",
+        ""
+    ],
+    "prompts": {
+        "definition_instruction": "Up to 3 relevant Spanish synonyms, comma-separated. No labels.",
+        "notes_instruction": "Genera una definici\u00f3n clara, breve y precisa en ingl\u00e9s para cualquier palabra. La definici\u00f3n debe ser una sola oraci\u00f3n. Usa un ingl\u00e9s sencillo y f\u00e1cil de entender. Resalta en negrita las palabras clave m\u00e1s importantes dentro de la definici\u00f3n. No incluyas ejemplos, sin\u00f3nimos ni la palabra objetivo, solo la definici\u00f3n. Ejemplo de salida: the part of a person that makes it possible to think, feel emotions, and understand things",
+        "example_sentence_instruction": "A new, different example sentence in English, keeping it natural and clear.",
+        "example_translation_instruction": "The Spanish translation of the sentence.",
+        "image_query_template": ""
+    }
+}

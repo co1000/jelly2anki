@@ -67,6 +67,25 @@ web_modules/
 
 # dotenv environment variable files
 .env
+
+# Jelly2Anki local data and release artifacts
+**/user_config.json
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+**/node_modules/
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+artifacts/
+*.exe
+*.apk
+*.ankiaddon
+tmp_*.mp4
+tmp_*.webm
+!backend/*.spec
 .env.*
 !.env.example
 
@@ -145,6 +164,7 @@ node_modules/
 # Archivos de Python generados
 __pycache__/
 *.pyc
+*.egg-info/
 
 # Archivos de build de PyInstaller
 build/
