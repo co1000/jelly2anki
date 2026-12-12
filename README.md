@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rebec0/static-assets/main/icono_addon.png" alt="Logo de Jelly2Anki" width="150">
+</p>
+
 # Jelly2Anki
 
 Jelly2Anki ayuda a convertir frases y clips de videos de Jellyfin en tarjetas de Anki. La extensión muestra subtítulos interactivos para seleccionar palabras y crear tarjetas sin salir del reproductor.
