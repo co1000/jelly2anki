@@ -2,12 +2,14 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.request
 import zipfile
 
 root = Path(__file__).resolve().parent
+archive = Path(sys.argv[1]) if len(sys.argv) > 1 else root / 'artifacts/jelly2anki.ankiaddon'
 try:
     urllib.request.urlopen('http://127.0.0.1:3000/api/health', timeout=1)
 except OSError:
@@ -17,7 +19,7 @@ else:
 
 with tempfile.TemporaryDirectory(prefix='j2-validation-') as folder:
     target = Path(folder)
-    with zipfile.ZipFile(root / 'artifacts/jelly2anki.ankiaddon') as package:
+    with zipfile.ZipFile(archive) as package:
         package.extractall(target)
     env = os.environ.copy()
     env['PATH'] = os.path.join(os.environ['SystemRoot'], 'System32')
