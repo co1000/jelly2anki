@@ -14,6 +14,10 @@ const vocabService = require('./services/vocabService');
 
 const PORT = 3000;
 const basePath = __dirname;
+const mediaTool = name => {
+    const bundled = path.join(basePath, 'runtime', 'ffmpeg', name + '.exe');
+    return fs.existsSync(bundled) ? bundled : name;
+};
 
 // --- UbicaciÃ³n de datos centralizada en AppData (VersiÃ³n Simplificada) ---
 const APP_DATA_PATH = path.join(process.env.APPDATA || (process.platform == 'darwin' ? process.env.HOME + '/Library/Preferences' : process.env.HOME), "JellyfinMiner");
@@ -468,7 +472,7 @@ function createMediaClip(filePath, startTime, endTime, outputFilename, ankiMedia
 
             console.log(`[FFmpeg] Intentando con la estrategia: ${strategy.name}`);
 
-            execFile('ffmpeg', finalArgs, (error, stdout, stderr) => {
+            execFile(mediaTool('ffmpeg'), finalArgs, (error, stdout, stderr) => {
                 if (error) {
                     const shortError = (stderr || error.message || '')
                         .trim()
@@ -501,7 +505,7 @@ app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 
 function executeCommand(command, args) {
     return new Promise((resolve, reject) => {
-        execFile(command, args, { maxBuffer: 1024 * 1024 * 5 }, (error, stdout, stderr) => {
+        execFile(mediaTool(command), args, { maxBuffer: 1024 * 1024 * 5 }, (error, stdout, stderr) => {
             if (error) {
                 console.error(`Error al ejecutar ${command}: ${stderr}`);
                 reject(new Error(`FFmpeg/FFprobe fallÃ³: ${stderr}`));

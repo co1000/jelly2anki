@@ -25,6 +25,7 @@ build_options = {
         ("services", "services"),
         ("database", "database"),
         ("node_modules", "node_modules"),
+        ("runtime", "runtime"),
         ("../extension/manifest.json", "extension/manifest.json"),
         ("icono_app.ico", "icono_app.ico"),
     ],

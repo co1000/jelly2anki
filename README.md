@@ -12,15 +12,15 @@ Jelly2Anki ayuda a convertir frases y clips de videos de Jellyfin en tarjetas de
 
 - Anki de escritorio con AnkiConnect instalado.
 - Jellyfin abierto en Chrome, Edge o Brave.
-- Node.js 20 o posterior y FFmpeg disponibles en `PATH`.
+- Windows de 64 bits. Node.js y FFmpeg se incluyen en el addon; no necesitas instalarlos ni modificar `PATH`.
 
 La extensión permite configurar las rutas locales de medios y el perfil de Anki. El backend se ejecuta en el equipo y escucha únicamente en `127.0.0.1:3000`.
 
 ## Instalación
 
-Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki.Tipo.de.Nota.apkg` desde [la versión alpha](https://github.com/co1000/jelly2anki/releases/tag/v2.2.1-alpha.1).
+Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki.Tipo.de.Nota.apkg` desde [la versión de prueba alpha 2](https://github.com/co1000/jelly2anki/releases/tag/v2.2.1-alpha.2).
 
-1. Instala AnkiConnect y FFmpeg.
+1. Instala AnkiConnect.
 2. En Anki, importa `Jelly2Anki.Tipo.de.Nota.apkg` desde **Archivo > Importar**. Incluye el tipo de nota `Jelly2Anki v1`, tarjetas de ejemplo y la descripción del mazo.
 3. En Anki, instala el archivo `.ankiaddon` y reinicia Anki.
 4. Descomprime la extensión en una carpeta permanente. Abre `chrome://extensions`, activa el modo desarrollador y selecciona **Cargar descomprimida**. En Edge o Brave, usa la página de extensiones equivalente.
@@ -31,7 +31,7 @@ Para desinstalar Jelly2Anki, elimina el addon desde Anki y la extensión desde l
 
 ## Compilar desde el código
 
-Se necesita Windows PowerShell, Python 3.11 y Node.js 20 o posterior. Desde la raíz del repositorio, ejecuta:
+Se necesita Windows PowerShell, Python 3.11 y Node.js 20 o posterior para compilar. El script descarga los runtimes privados con verificación SHA256. Desde la raíz del repositorio, ejecuta:
 
 ```powershell
 .\build-release.ps1 -PythonExecutable "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"

@@ -80,6 +80,7 @@ web_modules/
 **/*.py[cod]
 **/.venv/
 artifacts/
+backend/runtime/
 *.exe
 *.apk
 *.ankiaddon

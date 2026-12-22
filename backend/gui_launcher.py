@@ -40,6 +40,15 @@ import traceback
 
 # --- CONFIGURACIÓN CENTRALIZADA ---
 NODE_SERVER_SCRIPT = "server.js"
+
+
+def resolve_node(base_path):
+    if getattr(sys, "frozen", False):
+        node = os.path.join(base_path, "runtime", "node", "node.exe")
+        if not os.path.isfile(node):
+            raise FileNotFoundError("Falta Node.js incluido en el addon. Reinstala Jelly2Anki.")
+        return node
+    return "node"
 WINDOW_TITLE = "Jelly2Anki Backend"
 WINDOW_SIZE = "760x620"
 APP_DATA_FOLDER_NAME = "JellyfinMiner"
@@ -473,7 +482,7 @@ class App(tk.Tk):
             self.log_queue.put(f"-> Iniciando Node.js server...")
 
             self.node_process = subprocess.Popen(
-                ['node', node_script_path],
+                [resolve_node(self.base_path), node_script_path],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,

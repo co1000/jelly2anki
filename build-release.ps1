@@ -12,6 +12,8 @@ $artifacts = Join-Path $root "artifacts"
 $tempStage = Join-Path $env:TEMP ("jelly2anki-addon-" + [guid]::NewGuid().ToString("N"))
 $freezeDist = Join-Path $env:TEMP ("jelly2anki-cxfreeze-" + [guid]::NewGuid().ToString("N"))
 
+& (Join-Path $root 'prepare-runtimes.ps1')
+
 if (-not (Test-Path $venvPython)) {
     & $PythonExecutable -m venv $venv
     if ($LASTEXITCODE -ne 0) { throw "No se pudo crear el entorno Python." }
@@ -21,7 +23,9 @@ if (-not (Test-Path $venvPython)) {
 if ($LASTEXITCODE -ne 0) { throw "Falló la instalación de requisitos Python." }
 
 Push-Location $backend
+$previousPath = $env:PATH
 try {
+    $env:PATH = (Join-Path $backend 'runtime\node') + [IO.Path]::PathSeparator + $previousPath
     npm ci
     if ($LASTEXITCODE -ne 0) { throw "Falló npm ci." }
 
@@ -54,6 +58,7 @@ try {
     }
 }
 finally {
+    $env:PATH = $previousPath
     Pop-Location
 }
 
