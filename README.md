@@ -19,10 +19,10 @@ La extensión permite configurar las rutas locales de medios y el perfil de Anki
 
 ## Instalación
 
-Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki Tipo de Nota.apkg` desde [la versión alpha](https://github.com/co1000/jelly2anki/releases/tag/v2.2.1-alpha.1).
+Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki.Tipo.de.Nota.apkg` desde [la versión alpha](https://github.com/co1000/jelly2anki/releases/tag/v2.2.1-alpha.1).
 
 1. Instala AnkiConnect y FFmpeg.
-2. En Anki, importa `Jelly2Anki Tipo de Nota.apkg` desde **Archivo > Importar**. Incluye el tipo de nota `Jelly2Anki v1`, tarjetas de ejemplo y la descripción del mazo.
+2. En Anki, importa `Jelly2Anki.Tipo.de.Nota.apkg` desde **Archivo > Importar**. Incluye el tipo de nota `Jelly2Anki v1`, tarjetas de ejemplo y la descripción del mazo.
 3. En Anki, instala el archivo `.ankiaddon` y reinicia Anki.
 4. Descomprime la extensión en una carpeta permanente. Abre `chrome://extensions`, activa el modo desarrollador y selecciona **Cargar descomprimida**. En Edge o Brave, usa la página de extensiones equivalente.
 5. En Anki, abre **Herramientas > Jelly2Anki > Abrir Backend** y espera a que el estado indique que está en ejecución.
