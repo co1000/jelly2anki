@@ -2,18 +2,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggleSwitch = document.getElementById('toggleSwitch');
     const webDeckName = document.getElementById('webDeckName');
     const webTags = document.getElementById('webTags');
-    const aiPrompt = document.getElementById('aiPrompt');
     const saveSettingsBtn = document.getElementById('saveSettingsBtn');
     const statusMessage = document.getElementById('statusMessage');
 
-    const DEFAULT_AI_PROMPT = "Explica el significado de la palabra o frase \"{word}\" en el contexto de la siguiente oración: \"{context}\". Proporciona una definición simple en español, un sinónimo en inglés y una oración de ejemplo original en inglés.";
-
     // Cargar todas las configuraciones guardadas
-    chrome.storage.local.get(['jfm_isEnabled', 'webDeckName', 'webTags', 'aiPrompt'], (result) => {
+    chrome.storage.local.get(['jfm_isEnabled', 'webDeckName', 'webTags'], (result) => {
         toggleSwitch.checked = result.jfm_isEnabled !== false;
         webDeckName.value = result.webDeckName || 'Minar Web';
         webTags.value = result.webTags || 'web_mined';
-        aiPrompt.value = result.aiPrompt || DEFAULT_AI_PROMPT;
     });
 
     // Guardar el estado del interruptor de Jellyfin
@@ -33,8 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     saveSettingsBtn.addEventListener('click', () => {
         const settings = {
             webDeckName: webDeckName.value.trim(),
-            webTags: webTags.value.trim(),
-            aiPrompt: aiPrompt.value.trim()
+            webTags: webTags.value.trim()
         };
 
         chrome.storage.local.set(settings, () => {

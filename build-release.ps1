@@ -31,7 +31,7 @@ try {
     npm test
     if ($LASTEXITCODE -ne 0) { throw "Fallaron las pruebas de la extensión." }
 
-    & $venvPython -m compileall -q gui_launcher.py translator_service.py scraper_service.py ai_service.py image_service.py
+    & $venvPython -m compileall -q gui_launcher.py translator_service.py scraper_service.py
     if ($LASTEXITCODE -ne 0) { throw "Falló la comprobación de sintaxis Python." }
 
     & $venvPython -m unittest discover -s tests

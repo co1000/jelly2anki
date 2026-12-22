@@ -13,7 +13,6 @@ Jelly2Anki ayuda a convertir frases y clips de videos de Jellyfin en tarjetas de
 - Anki de escritorio con AnkiConnect instalado.
 - Jellyfin abierto en Chrome, Edge o Brave.
 - Node.js 20 o posterior y FFmpeg disponibles en `PATH`.
-- Para las funciones de enriquecimiento con IA, una clave propia de Gemini. La búsqueda de imágenes puede usar opcionalmente una clave de Serper.
 
 La extensión permite configurar las rutas locales de medios y el perfil de Anki. El backend se ejecuta en el equipo y escucha únicamente en `127.0.0.1:3000`.
 
@@ -27,8 +26,6 @@ Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki.Tipo.d
 4. Descomprime la extensión en una carpeta permanente. Abre `chrome://extensions`, activa el modo desarrollador y selecciona **Cargar descomprimida**. En Edge o Brave, usa la página de extensiones equivalente.
 5. En Anki, abre **Herramientas > Jelly2Anki > Abrir Backend** y espera a que el estado indique que está en ejecución.
 6. Abre Jellyfin en el navegador y configura Jelly2Anki desde la extensión.
-
-Para usar las funciones de enriquecimiento de tarjetas, el tipo de nota de Anki debe incluir el campo `Ingles`. Los campos `Definiciones`, `Notas`, `FraseEjemplo`, `TraduccionEjemplo` y `NotaImagen` se usan cuando están disponibles.
 
 Para desinstalar Jelly2Anki, elimina el addon desde Anki y la extensión desde la página de extensiones del navegador. Para borrar también la configuración y el progreso local, cierra el Backend y elimina `%APPDATA%\JellyfinMiner`.
 
@@ -45,8 +42,6 @@ Para ejecutar las pruebas, usa `npm ci` y `npm test` dentro de `backend`, y lueg
 ## Privacidad
 
 La configuración, las rutas y el progreso se guardan localmente. No expongas el backend a Internet ni compartas archivos de configuración, claves, registros con datos personales o contenido de tus videos.
-
-Las funciones de Gemini y Serper son opcionales y requieren claves propias. Configúralas localmente; no añadas claves al repositorio.
 
 ## Ayuda
 

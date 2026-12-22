@@ -34,51 +34,6 @@ function executeAnkiMine(selection, context, tab) {
   });
 }
 
-async function executeAiAnalysis(selection, context, tab) {
-  try {
-    const settings = await chrome.storage.local.get(['aiPrompt', 'chatGptTabId']);
-    const DEFAULT_AI_PROMPT = "Explica la palabra \"{word}\" en el contexto de: \"{context}\".";
-    const promptTemplate = settings.aiPrompt || DEFAULT_AI_PROMPT;
-    const finalPrompt = promptTemplate
-      .replace('{word}', selection.trim())
-      .replace('{context}', context);
-
-    // 1. Copiar el prompt al portapapeles
-    await chrome.scripting.executeScript({
-      target: { tabId: tab.id }, // Se ejecuta en la pestaña activa para tener permiso
-      func: (promptToCopy) => {
-        navigator.clipboard.writeText(promptToCopy);
-      },
-      args: [finalPrompt]
-    });
-
-    let tabId = settings.chatGptTabId;
-    let tabExists = false;
-
-    if (tabId) {
-      try {
-        await chrome.tabs.get(tabId);
-        tabExists = true;
-      } catch (error) {
-        await chrome.storage.local.remove('chatGptTabId');
-        tabExists = false;
-      }
-    }
-
-    if (tabExists) {
-      // La pestaña existe, solo la traemos al frente.
-      await chrome.tabs.update(tabId, { active: true });
-      const updatedTab = await chrome.tabs.get(tabId);
-      await chrome.windows.update(updatedTab.windowId, { focused: true });
-    } else {
-      // La pestaña no existe, la creamos.
-      const newTab = await chrome.tabs.create({ url: "https://chatgpt.com/" });
-      await chrome.storage.local.set({ chatGptTabId: newTab.id });
-    }
-  } catch (error) {
-    console.error("Error al ejecutar análisis con IA:", error);
-  }
-}
 // --- LISTENERS DE EVENTOS ---
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -128,17 +83,10 @@ chrome.runtime.onInstalled.addListener(() => {
     title: "Minar para Anki",
     contexts: ["selection"]
   });
-  chrome.contextMenus.create({
-    id: "aiAnalyzer",
-    title: "Analizar con IA",
-    contexts: ["selection"]
-  });
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === "ankiWebMiner" && info.selectionText) {
     getContextAndExecute(tab, info.selectionText, executeAnkiMine);
-  } else if (info.menuItemId === "aiAnalyzer" && info.selectionText) {
-    getContextAndExecute(tab, info.selectionText, executeAiAnalysis);
   }
 });

@@ -17,8 +17,6 @@ build_options = {
         "requests",
         "translator_service",
         "scraper_service",
-        "ai_service",
-        "image_service",
     ],
     "include_files": [
         (os.path.join(python_tcl_dir, "tcl8.6"), "tcl/tcl8.6"),

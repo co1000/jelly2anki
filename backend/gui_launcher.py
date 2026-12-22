@@ -461,17 +461,11 @@ class App(tk.Tk):
         try:
             import translator_service
             import scraper_service
-            import ai_service
-            import image_service
 
             translator_thread = threading.Thread(target=translator_service.run_server, daemon=True)
             scraper_thread = threading.Thread(target=scraper_service.run_server, daemon=True)
-            ai_thread = threading.Thread(target=ai_service.run_server, daemon=True)
-            image_thread = threading.Thread(target=image_service.run_server, daemon=True)
             translator_thread.start()
             scraper_thread.start()
-            ai_thread.start()
-            image_thread.start()
             self.log_queue.put("-> Microservicios Python iniciados.")
             time.sleep(1)
 
