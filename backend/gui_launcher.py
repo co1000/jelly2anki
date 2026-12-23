@@ -137,6 +137,8 @@ def center_window(window, parent_geo):
 class App(tk.Tk):
     def __init__(self, smoke_test=False):
         super().__init__()
+        self.withdraw()
+        self.configure(bg=COLOR_BG)
 
         try:
             base_path = get_runtime_base_path()
@@ -617,4 +619,7 @@ if __name__ == "__main__":
     # No es necesario un 'else' porque Tk ya ubica la ventana
     # en la pantalla por defecto si no se especifica una posición.
 
+    # Show the window only after the dark interface and geometry are ready.
+    app.update_idletasks()
+    app.deiconify()
     app.mainloop()
