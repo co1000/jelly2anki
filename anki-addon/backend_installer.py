@@ -4,11 +4,12 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import queue
-import shutil
 import subprocess
 import sys
 import tempfile
 import threading
+import traceback
+import time
 import urllib.request
 import zipfile
 
@@ -20,11 +21,14 @@ SPEC = Path(__file__).with_name('backend-release.json')
 
 def installed_backend():
     spec = json.loads(SPEC.read_text(encoding='utf-8-sig'))
-    folder = ROOT / spec['version']
-    marker = folder / '.complete'
-    exe = folder / 'JellyfinMinerGUI.exe'
-    if exe.is_file() and marker.is_file() and marker.read_text() == spec['sha256']:
-        return exe
+    for folder in ROOT.glob(spec['version'] + '*'):
+        marker = folder / '.complete'
+        exe = folder / 'JellyfinMinerGUI.exe'
+        try:
+            if exe.is_file() and marker.is_file() and marker.read_text() == spec['sha256']:
+                return exe
+        except OSError:
+            continue
     return None
 
 
@@ -53,7 +57,8 @@ def install_backend(events, cancelled):
             events.put(('status', 'Verificando descarga...'))
             if digest.hexdigest() != spec['sha256']:
                 raise ValueError('La descarga no coincide con la suma SHA256 esperada.')
-            stage = temp / 'backend'
+            # Never rename or remove a directory containing Windows executables.
+            stage = ROOT / (spec['version'] + '-' + str(time.time_ns()))
             stage.mkdir()
             with zipfile.ZipFile(archive) as package:
                 entries = package.infolist()
@@ -69,13 +74,14 @@ def install_backend(events, cancelled):
                 if not (stage / required).is_file():
                     raise ValueError('El paquete está incompleto.')
             (stage / '.complete').write_text(spec['sha256'])
-            dest = ROOT / spec['version']
-            if dest.exists():
-                shutil.rmtree(dest)
-            stage.rename(dest)
         events.put(('done', None))
     except Exception as exc:
-        events.put(('error', str(exc)))
+        try:
+            ROOT.mkdir(parents=True, exist_ok=True)
+            (ROOT / 'install-error.log').write_text(traceback.format_exc(), encoding='utf-8')
+        except OSError:
+            pass
+        events.put(('error', f'{exc}\nRegistro: {ROOT / "install-error.log"}'))
 
 
 class BackendInstallDialog(QDialog):
