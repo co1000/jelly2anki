@@ -18,7 +18,7 @@ La extensión permite configurar las rutas locales de medios y el perfil de Anki
 
 ## Instalación
 
-Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki.Tipo.de.Nota.apkg` desde [la versión de prueba alpha 5](https://github.com/co1000/jelly2anki/releases/tag/v2.2.1-alpha.5).
+Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki.Tipo.de.Nota.apkg` desde [la versión de prueba alpha 6](https://github.com/co1000/jelly2anki/releases/tag/v2.2.1-alpha.6).
 
 1. Instala AnkiConnect.
 2. En Anki, importa `Jelly2Anki.Tipo.de.Nota.apkg` desde **Archivo > Importar**. Incluye el tipo de nota `Jelly2Anki v1`, tarjetas de ejemplo y la descripción del mazo.

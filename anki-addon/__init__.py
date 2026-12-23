@@ -91,7 +91,8 @@ class JellyfinMinerManager:
             ]
 
             if sys.platform == "win32":
-                subprocess.Popen(args, creationflags=subprocess.DETACHED_PROCESS, close_fds=True)
+                # The backend is a GUI executable; do not create a console window.
+                subprocess.Popen(args, creationflags=subprocess.CREATE_NO_WINDOW, close_fds=True)
             else:
                 subprocess.Popen(args)
 
