@@ -302,7 +302,7 @@ function getUserConfig() {
     // Los valores por defecto siguen siendo importantes si el archivo estÃ¡ corrupto o vacÃ­o
     return {
         seriesPath: '', moviesPath: '', ankiPath: '', ankiDeckName: 'Jellyfin Mining',
-        ankiModelName: 'TarjetaMinado', ankiProfilePath: '', enableAnkiMorphs: false
+        ankiModelName: 'Jelly2Anki v1', ankiProfilePath: '', enableAnkiMorphs: false
     };
 }
 

@@ -1126,7 +1126,7 @@ if (isJellyfinPage) {
                     <h3>Configuración de Anki</h3>
                     <div class="jfm-settings-option"><label for="jfm-anki-media-path">Anki Media</label><input type="text" id="jfm-anki-media-path" class="jfm-text-input" placeholder="Ej: .../collection.media" autocomplete="off"></div>
                     <div class="jfm-settings-option"><label for="jfm-deck-name">Nombre del Mazo</label><input type="text" id="jfm-deck-name" class="jfm-text-input" placeholder="Ej: Jellyfin Mining" autocomplete="off"></div>
-                    <div class="jfm-settings-option"><label for="jfm-model-name">Tipo de Nota</label><input type="text" id="jfm-model-name" class="jfm-text-input" placeholder="Ej: TarjetaMinado" autocomplete="off"></div>
+                    <div class="jfm-settings-option"><label for="jfm-model-name">Tipo de Nota</label><input type="text" id="jfm-model-name" class="jfm-text-input" placeholder="Ej: Jelly2Anki v1" autocomplete="off"></div>
                     <div class="jfm-settings-option"><label for="jfm-anki-tags">Etiquetas</label><input type="text" id="jfm-anki-tags" class="jfm-text-input" placeholder="Ej: libro_x, leccion_5" autocomplete="off"></div>
                 </div>
                 <div class="jfm-centered-separator"></div>
