@@ -48,11 +48,11 @@ class JellyfinMinerManager:
             result = subprocess.run(
                 ["tasklist", "/FI", f"IMAGENAME eq {GUI_EXE_NAME}", "/FO", "CSV", "/NH"],
                 capture_output=True,
-                text=True,
                 timeout=3,
                 creationflags=subprocess.CREATE_NO_WINDOW
             )
-            return GUI_EXE_NAME.lower() in result.stdout.lower()
+            # tasklist uses the Windows console code page; the executable name is ASCII.
+            return result.returncode == 0 and GUI_EXE_NAME.lower().encode('ascii') in (result.stdout or b'').lower()
         except (OSError, subprocess.SubprocessError):
             return False
 
