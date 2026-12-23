@@ -63,13 +63,20 @@ finally {
 }
 
 New-Item -ItemType Directory -Force -Path $artifacts, $tempStage | Out-Null
-Copy-Item -Path (Join-Path $root "anki-addon\*") -Destination $tempStage -Recurse -Force
-Copy-Item -Path (Join-Path $freezeDist "*") -Destination $tempStage -Recurse -Force
+foreach ($file in @('__init__.py', 'backend_installer.py', 'manifest.json', 'meta.json', 'icono_addon.png', 'icons')) {
+    Copy-Item -LiteralPath (Join-Path $root "anki-addon\$file") -Destination $tempStage -Recurse -Force
+}
 
 $addonArchive = Join-Path $artifacts "jelly2anki.ankiaddon"
 $extensionArchive = Join-Path $artifacts "jelly2anki-extension.zip"
+$backendArchive = Join-Path $artifacts 'jelly2anki-backend-windows-x64.zip'
+Compress-Archive -Path (Join-Path $freezeDist '*') -DestinationPath $backendArchive -Force
+$backendHash = (Get-FileHash $backendArchive -Algorithm SHA256).Hash.ToLowerInvariant()
+$spec = @{ version='2.2.1-alpha.4'; sha256=$backendHash; url='https://github.com/co1000/jelly2anki/releases/download/v2.2.1-alpha.4/jelly2anki-backend-windows-x64.zip' } | ConvertTo-Json
+[IO.File]::WriteAllText((Join-Path $tempStage 'backend-release.json'), $spec, [Text.UTF8Encoding]::new($false))
 Compress-Archive -Path (Join-Path $tempStage "*") -DestinationPath $addonArchive -Force
 Compress-Archive -Path (Join-Path $root "extension\*") -DestinationPath $extensionArchive -Force
 
 Write-Host "Addon: $addonArchive"
+Write-Host "Backend: $backendArchive"
 Write-Host "Extension: $extensionArchive"

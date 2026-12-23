@@ -24,7 +24,7 @@ Descarga `jelly2anki.ankiaddon`, `jelly2anki-extension.zip` y `Jelly2Anki.Tipo.d
 2. En Anki, importa `Jelly2Anki.Tipo.de.Nota.apkg` desde **Archivo > Importar**. Incluye el tipo de nota `Jelly2Anki v1`, tarjetas de ejemplo y la descripción del mazo.
 3. En Anki, instala el archivo `.ankiaddon` y reinicia Anki.
 4. Descomprime la extensión en una carpeta permanente. Abre `chrome://extensions`, activa el modo desarrollador y selecciona **Cargar descomprimida**. En Edge o Brave, usa la página de extensiones equivalente.
-5. En Anki, abre **Herramientas > Jelly2Anki > Abrir Backend** y espera a que el estado indique que está en ejecución.
+5. En Anki, abre **Herramientas > Jelly2Anki > Abrir Backend**. La primera vez se descargará e instalará el backend con una barra de progreso; necesitas conexión a Internet. Después se abrirá directamente.
 6. Abre Jellyfin en el navegador y configura Jelly2Anki desde la extensión.
 
 Para desinstalar Jelly2Anki, elimina el addon desde Anki y la extensión desde la página de extensiones del navegador. Para borrar también la configuración y el progreso local, cierra el Backend y elimina `%APPDATA%\JellyfinMiner`.

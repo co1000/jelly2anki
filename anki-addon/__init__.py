@@ -17,6 +17,7 @@ import urllib.request
 from aqt import mw
 from aqt.qt import QAction, QIcon, QMenu
 from aqt.utils import showInfo, tooltip, qconnect, askUser, QFileDialog
+from .backend_installer import BackendInstallDialog, installed_backend
 
 # --- CONFIGURACIÓN ---
 ADDON_NAME = "Jelly2Anki"
@@ -70,10 +71,12 @@ class JellyfinMinerManager:
         if self.is_gui_running():
             tooltip(f"La aplicación Backend ya está abierta.")
             return
-        exe_path = os.path.join(self.addon_path, GUI_EXE_NAME)
-        if not os.path.exists(exe_path):
-            showInfo(f"Error: No se encontró el ejecutable '{GUI_EXE_NAME}'.")
+        exe_path = installed_backend()
+        if not exe_path:
+            dialog = BackendInstallDialog(mw, self.launch_gui)
+            dialog.exec()
             return
+        exe_path = str(exe_path)
         try:
             tooltip(f"Abriendo Backend...")
 
